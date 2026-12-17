@@ -1,0 +1,82 @@
+{
+  "timeout_seconds": 18,
+  "sources": [
+    {
+      "name": "GitHub Trending (Daily)",
+      "category": "ai_tech",
+      "type": "github_trending",
+      "url": "https://github.com/trending?since=daily",
+      "limit": 10
+    },
+    {
+      "name": "Hacker News Frontpage",
+      "category": "ai_tech",
+      "type": "rss",
+      "url": "https://hnrss.org/frontpage?count=12",
+      "limit": 10
+    },
+    {
+      "name": "Product Hunt Daily",
+      "category": "ai_tech",
+      "type": "rss",
+      "url": "https://www.producthunt.com/feed",
+      "limit": 8
+    },
+    {
+      "name": "TechCrunch AI",
+      "category": "ai_tech",
+      "type": "rss",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "limit": 8
+    },
+    {
+      "name": "Simon Willison (AI Engineering)",
+      "category": "ai_tech",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "limit": 6
+    },
+    {
+      "name": "CNBC Markets & Finance",
+      "category": "finance_biz",
+      "type": "rss",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "limit": 8
+    },
+    {
+      "name": "BBC Business & Economy",
+      "category": "finance_biz",
+      "type": "rss",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "limit": 8
+    },
+    {
+      "name": "36Kr 商业科技",
+      "category": "finance_biz",
+      "type": "rss",
+      "url": "https://36kr.com/feed",
+      "limit": 10
+    },
+    {
+      "name": "YouTube - Fireship",
+      "category": "youtube_ref",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA",
+      "limit": 4
+    },
+    {
+      "name": "YouTube - 3Blue1Brown",
+      "category": "youtube_ref",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw",
+      "limit": 3
+    },
+    {
+      "name": "YouTube - Wendover Productions",
+      "category": "youtube_ref",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9RM-iSvTu1uPJb8X5yp3EQ",
+      "limit": 3
+    }
+  ]
+}

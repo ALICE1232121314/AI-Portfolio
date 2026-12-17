@@ -1,0 +1,14 @@
+{
+  "name": "wagging-diary",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "render": "python build.py video",
+    "proof": "node film.js proof",
+    "check": "python verify.py",
+    "test": "python -m unittest test_fix test_v2"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1"
+  }
+}

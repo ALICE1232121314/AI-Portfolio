@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">River Note</string>
+    <string name="title_activity_main">River Note</string>
+    <string name="package_name">com.rivernote.app</string>
+    <string name="custom_url_scheme">com.rivernote.app</string>
+</resources>

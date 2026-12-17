@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>River - 极简高质感日记与笔记</title>
+  <meta name="description" content="一款注重呼吸感与微动效的极简、高质感本地笔记与日记应用。">
+  <link rel="icon" href="logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-light">
+  <!-- 启动开屏问候 (Splash Screen) -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-center">
+      <div class="splash-logo">River</div>
+    </div>
+    <div class="splash-footer">
+      <div class="splash-smile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="smile-icon"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+      </div>
+      <div class="splash-slogan">enjoy your life</div>
+    </div>
+  </div>
+
+  <div id="app-container" class="app-container">
+    <!-- 动态极简云朵与星粒子画布 -->
+    <canvas id="dynamic-bg" class="dynamic-bg"></canvas>
+    <!-- 顶部状态标题栏 -->
+    <header class="app-header" id="app-header">
+      <div class="header-logo-title">
+        <h1 class="app-title">River</h1>
+      </div>
+      <div class="header-actions">
+        <!-- 搜索与日期定位按钮 -->
+        <button id="search-toggle-btn" class="header-btn" title="搜索笔记" aria-label="Toggle Search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <button id="date-search-btn" class="header-btn" title="按日期筛选" aria-label="Date Filter">
+          <svg class="date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </button>
+        <input type="date" id="date-search-picker" style="display: none; visibility: hidden;">
+
+        <!-- 系统悬浮窗开关按钮 -->
+        <button id="float-toggle" class="header-btn" title="开启系统悬浮窗" aria-label="Toggle System Float Window" style="display: none;">
+          <svg class="float-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px; height:20px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><rect x="9" y="9" width="12" height="12" rx="2" ry="2"></rect></svg>
+        </button>
+        <!-- 主题切换与辅助展示 -->
+        <button id="theme-toggle" class="header-btn" title="切换深色模式" aria-label="Toggle Dark Mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 滑下式搜索输入框 -->
+    <div class="search-bar-container" id="search-bar-container" style="display: none;">
+      <input type="text" id="search-input" placeholder="输入关键词搜索笔记...">
+      <button id="clear-search-btn" class="clear-btn">&times;</button>
+    </div>
+
+    <!-- 双模块主视图容器 -->
+    <main class="main-content">
+      <!-- 模块一：碎片笔记模块 -->
+      <section id="notes-tab" class="tab-pane active" aria-hidden="false">
+        <div class="notes-header">
+          <!-- 分类滑动选择器 -->
+          <div class="categories-scroll" id="categories-bar">
+            <button class="category-chip active" data-category="all" id="btn-cat-all">全部</button>
+            <!-- 动态注入分类 -->
+          </div>
+          <button class="add-cat-btn" id="add-cat-btn" title="新建分类" aria-label="New Category">+</button>
+        </div>
+
+        <!-- 搜索与日期过滤状态提示区 -->
+        <div class="filter-status-bar" id="filter-status-bar" style="display: none;">
+          <span class="filter-status-text" id="filter-status-text">正在筛选日期: 2026-05-25</span>
+          <button class="clear-filter-chip-btn" id="clear-filter-chip-btn">清除筛选</button>
+        </div>
+
+        <!-- 笔记卡片容器 -->
+        <div class="notes-grid" id="notes-grid">
+          <!-- 动态注入笔记卡片 -->
+        </div>
+
+        <div class="empty-state" id="notes-empty" style="display: none;">
+          <div class="empty-icon">📂</div>
+          <p>记录灵感碎片，从点击悬浮窗开始</p>
+        </div>
+      </section>
+
+      <!-- 模块二：日记模块 -->
+      <section id="diaries-tab" class="tab-pane" aria-hidden="true">
+        <div class="diary-action-bar">
+          <h2 class="section-title">日记流</h2>
+          <button class="btn-primary" id="new-diary-btn" aria-label="New Diary">
+            <span class="btn-icon">+</span> 新记一天
+          </button>
+        </div>
+
+        <!-- 日记流列表 -->
+        <div class="diaries-timeline" id="diaries-timeline">
+          <!-- 动态注入日记卡片 -->
+        </div>
+
+        <div class="empty-state" id="diaries-empty" style="display: none;">
+          <div class="empty-icon">✍️</div>
+          <p id="empty-state-diaries-text">这一天，留白也是一种笔迹</p>
+        </div>
+      </section>
+
+      <!-- 模块三：我的/设置模块 -->
+      <section id="profile-tab" class="tab-pane" aria-hidden="true" style="display: none;">
+        <div class="profile-header">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-info">
+            <h2 class="profile-name" id="profile-user-name">河流旅人</h2>
+            <p class="profile-desc" id="profile-user-desc">在岁月的河流里随手记录</p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="settings-group-title" id="settings-title-general">通用设置</h3>
+
+          <div class="setting-item">
+            <span class="setting-label" id="setting-label-lang">语言 / Language</span>
+            <select id="setting-lang-select" class="setting-select">
+              <option value="zh">简体中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3 class="settings-group-title" id="settings-title-data">数据管理</h3>
+
+          <div class="setting-item action-item" id="btn-export-data">
+            <div class="setting-text">
+              <span class="setting-label" id="setting-label-export">导出全部数据</span>
+              <p class="setting-hint" id="setting-hint-export">将所有碎片和日记备份为本地 JSON 文件</p>
+            </div>
+            <span class="setting-action-arrow">&rarr;</span>
+          </div>
+
+          <div class="setting-item action-item" id="btn-copy-data">
+            <div class="setting-text">
+              <span class="setting-label" id="setting-label-copy">复制原始数据</span>
+              <p class="setting-hint" id="setting-hint-copy">将备份数据复制到剪贴板，方便手动保存</p>
+            </div>
+            <span class="setting-action-arrow">&rarr;</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部三Tab导航栏 -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" id="nav-btn-notes" data-tab="notes">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+        <span class="nav-label" id="nav-label-notes">碎片</span>
+      </button>
+      <button class="nav-item" id="nav-btn-diaries" data-tab="diaries">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+        <span class="nav-label" id="nav-label-diaries">日记</span>
+      </button>
+      <button class="nav-item" id="nav-btn-profile" data-tab="profile">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span class="nav-label" id="nav-label-profile">我的</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 全局丝滑悬浮窗 (Floating Ball) -->
+  <div id="floating-ball" class="floating-ball" style="top: 70%; right: 20px;" aria-label="Floating Action Button">
+    <div class="floating-ball-inner">
+      <svg class="ball-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 悬浮窗长按展开的扇形分类气泡层 -->
+  <div id="radial-overlay" class="radial-overlay">
+    <div class="radial-center-dot" id="radial-center-dot"></div>
+    <div class="radial-menu" id="radial-menu">
+      <!-- 动态注入扇形分类气泡 -->
+    </div>
+    <div class="radial-toast" id="radial-toast">释放以归档</div>
+  </div>
+
+  <!-- 悬浮窗点击展开的笔记面板 (Spring panel overlay) -->
+  <div id="editor-overlay" class="editor-overlay">
+    <div class="editor-panel" id="editor-panel">
+      <div class="panel-header">
+        <h3 class="panel-title" id="panel-title-text">新碎片</h3>
+        <button id="editor-close-btn" class="close-btn" aria-label="Close Panel">&times;</button>
+      </div>
+      <div class="panel-body">
+        <input type="text" id="note-title-input" placeholder="输入标题 (可选)..." class="note-title-input" maxlength="40">
+        <textarea id="note-textarea" placeholder="随手记下当下的灵感..." rows="6" autofocus></textarea>
+
+        <div class="panel-meta">
+          <div class="meta-item">
+            <label for="note-cat-select">分类：</label>
+            <select id="note-cat-select">
+              <!-- 动态注入分类选项 -->
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <button class="btn-text" id="note-delete-btn">删除</button>
+        <button class="btn-primary" id="note-save-btn">存入流中</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建日记模态框 (Diary creation modal) -->
+  <div id="diary-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>这一天</h3>
+        <button id="diary-close-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="weather-selector">
+          <span class="selector-label">今日天气：</span>
+          <div class="weather-options" id="weather-options">
+            <button class="weather-opt active" data-weather="sunny" aria-label="Sunny">
+              <span class="weather-preview" data-type="sunny"></span>
+              晴
+            </button>
+            <button class="weather-opt" data-weather="cloudy" aria-label="Cloudy">
+              <span class="weather-preview" data-type="cloudy"></span>
+              阴
+            </button>
+            <button class="weather-opt" data-weather="rainy" aria-label="Rainy">
+              <span class="weather-preview" data-type="rainy"></span>
+              雨
+            </button>
+            <button class="weather-opt" data-weather="snowy" aria-label="Snowy">
+              <span class="weather-preview" data-type="snowy"></span>
+              雪
+            </button>
+          </div>
+        </div>
+        <textarea id="diary-textarea" placeholder="此刻，写点什么吧..." rows="8"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-text" id="diary-delete-btn" style="display: none;">删除</button>
+        <button class="btn-primary" id="diary-save-btn">封存日记</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新建分类模态框 -->
+  <div id="cat-modal" class="modal-overlay">
+    <div class="modal-card mini-card">
+      <div class="modal-header">
+        <h3>新建分类</h3>
+        <button id="cat-close-btn" class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="cat-name-input" placeholder="输入分类名称 (最多4个字)" maxlength="8">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="cat-save-btn">创建分类</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

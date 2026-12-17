@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/floating_ball_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- 侧边贴边隐藏的极简小蓝条 -->
+    <View
+        android:id="@+id/img_floating_ball"
+        android:layout_width="6dp"
+        android:layout_height="56dp"
+        android:background="@drawable/floating_ball_bg"
+        android:elevation="6dp" />
+</FrameLayout>

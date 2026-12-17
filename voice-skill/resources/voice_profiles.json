@@ -1,0 +1,44 @@
+{
+  "V1": {
+    "name_zh": "轻奢纪录片 · 中低磁润男声",
+    "cfg": 2.0,
+    "ctrl": "",
+    "ref_wav": "local/V1.wav",
+    "ref_text": ""
+  },
+  "V2": {
+    "name_zh": "克制知性 · 电台男中音",
+    "cfg": 2.1,
+    "ctrl": "",
+    "ref_wav": "local/V2.wav",
+    "ref_text": ""
+  },
+  "V3": {
+    "name_zh": "丝滑微气感 · 电影叙事男声",
+    "cfg": 2.0,
+    "ctrl": "",
+    "ref_wav": "local/V3.wav",
+    "ref_text": ""
+  },
+  "V4": {
+    "name_zh": "深邃张力 · 大V商业评论男声",
+    "cfg": 2.0,
+    "ctrl": "",
+    "ref_wav": "local/V4.wav",
+    "ref_text": ""
+  },
+  "V5": {
+    "name_zh": "权威播音 · 财经频道主播质感",
+    "cfg": 2.1,
+    "ctrl": "",
+    "ref_wav": "local/V5.wav",
+    "ref_text": ""
+  },
+  "V6": {
+    "name_zh": "从容克制 · 叙事指令强化版",
+    "cfg": 2.4,
+    "ctrl": "深沉稳重、从容克制的高级纪录片旁白",
+    "ref_wav": "local/V6.wav",
+    "ref_text": ""
+  }
+}
